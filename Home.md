@@ -21,10 +21,10 @@ repositories {
 ```gradle
 dependencies {
     // Add the Liby dependency using the Maven snippet
-    modImplementation "curse.maven:liby-1115157:5783866"
+    modImplementation "curse.maven:liby-1115157:<file-id>"
 
     // (I'm gonna be honest, idk if this breaks stuff if you jar-in-jar include Liby but try it out and see if it works)
-    include "curse.maven:liby-1115157:5783866"
+    include "curse.maven:liby-1115157:<file-id>"
 
     // Liby dependency
     implementation "org.reflections:reflections:0.10.2"
