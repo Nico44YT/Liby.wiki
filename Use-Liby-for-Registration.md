@@ -72,7 +72,7 @@ Higher priority values ensure that items are registered after blocks.
 
 If you prefer not to name each registration method register, you can specify a custom method name directly in the ```@LibyAutoRegister``` annotation. This allows for more descriptive method names that can enhance code readability and organization.
 ```java
-@LibyAutoRegister(priority = 2, register = "registerItemGroup")
+@LibyAutoRegister(priority = 2, method = "registerItemGroup")
 public class ItemGroupRegistry {
     public static void registerItemGroup() {
         // Registration logic for item groups
