@@ -44,3 +44,71 @@ public class ItemRegistry {
     }
 }
 ```
+
+
+## Models and BlockStates
+
+#### Step 1: Registering Block Models
+The `onLibyModelLoaderInitialize` method is where you define and register models for blocks and items. Use the `LibyModel` utility to create and associate models with blocks.
+
+#### Single-Texture Block Model
+For a block that uses a single texture for all faces (e.g., a cube):
+
+```java
+LibyModel blockModel = LibyModel.createBlock(
+    BlockRegistry.BLOCK_WITH_ITEM, 
+    new Identifier("minecraft", "block/cube_all"), // Base model type (vanilla cube_all)
+    new Identifier("your_fabric_mod", "block/block_with_item_texture") // Texture location
+);
+```
+
+#### Multi-Texture Block Model
+For a block that uses multiple textures (e.g., a custom model with different face textures):
+```java
+LibyModel blockModelMultipleTextures = LibyModel.createBlock(
+    BlockRegistry.BLOCK_MULTIPLE_TEXTURES,
+    new Identifier("your_fabric_mod", "block/custom_model"), // Base model type
+    new Identifier("your_fabric_mod", "block/texture_1"),    // Texture for face 1
+    new Identifier("your_fabric_mod", "block/texture_2")     // Texture for face 2
+);
+```
+
+#### Step 2: Registering Block Item Models
+To ensure the block's item (in inventory or as a drop) has a corresponding model:
+
+```java
+LibyModelRegistry.register(
+    LibyModel.createBlockItem(BlockRegistry.BLOCK_WITH_ITEM),          // Model for BLOCK_WITH_ITEM's item
+    LibyModel.createBlockItem(BlockRegistry.BLOCK_MULTIPLE_TEXTURES)   // Model for BLOCK_MULTIPLE_TEXTURES's item
+);
+```
+
+#### Step 3: Registering Block States
+Block states define how a block appears under different conditions, such as being powered or unpowered.
+
+##### Simple Block State
+For a block with a single appearance:
+```java
+LibyModelRegistry.addBlockState(
+    new LibyBlockState(BlockRegistry.BLOCK_WITH_ITEM.getDefaultState(), blockModel)
+);
+```
+
+##### Conditional Block States
+For a block that changes appearance based on its state (e.g., a custom lamp):
+
+```java
+LibyModelRegistry.addBlockState(
+    new LibyBlockState(
+        BlockRegistry.CUSTOM_LAMP.getDefaultState().with(CustomLampBlock.POWER, false), // Off state
+        customLampModel_off // Model for the "off" state
+    )
+);
+
+LibyModelRegistry.addBlockState(
+    new LibyBlockState(
+        BlockRegistry.CUSTOM_LAMP.getDefaultState().with(CustomLampBlock.POWER, true),  // On state
+        customLampModel_on // Model for the "on" state
+    )
+);
+```
