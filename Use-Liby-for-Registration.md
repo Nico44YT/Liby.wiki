@@ -68,28 +68,6 @@ public class ItemRegistry {
 Higher priority values ensure that items are registered after blocks.
 
 
-**Handling Item Groups: Liby has a specific way for managing item groups.**
-```java
-@LibyAutoRegister(priority = 2)
-public class ItemGroupRegistry {
-
-    public static final LibyItemGroupRegister REGISTER = new LibyItemGroupRegister(ResearchFrontiers.MOD_ID);
-
-    public static final LibyItemGroup ITEM_GROUP = new LibyItemGroup("group", Text.translatable("your_fabric_mod.itemGroup"), new ItemStack(ItemRegistry.BASIC_ITEM));
-
-
-   public static void register() {
-       ITEM_GROUP.addItem(ItemRegistry.BASIC_ITEM, BlockRegistry.BLOCK_WITH_ITEM);
-
-       REGISTER.registerItemGroups(ITEM_GROUP);
-   }
-}
-```
-
-Since the item group has an icon, ensure items are registered first by setting the priority of ```ItemGroupRegistry``` to 2.
-
-
-
 #### Additional Information on Registration
 
 If you prefer not to name each registration method register, you can specify a custom method name directly in the ```@LibyAutoRegister``` annotation. This allows for more descriptive method names that can enhance code readability and organization.
