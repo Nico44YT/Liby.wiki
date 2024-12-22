@@ -1,5 +1,3 @@
-## Use Liby for Registration
-
 To utilize the Liby library for registering your mod's elements, follow these steps:
 
 Define the Package for Registries: Start by specifying the package where Liby will search for your registries.
@@ -92,7 +90,7 @@ Since the item group has an icon, ensure items are registered first by setting t
 
 
 
-### Additional Information on Registration
+#### Additional Information on Registration
 
 If you prefer not to name each registration method register, you can specify a custom method name directly in the ```@LibyAutoRegister``` annotation. This allows for more descriptive method names that can enhance code readability and organization.
 ```java
