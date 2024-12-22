@@ -1,3 +1,6 @@
+The wiki is written for the newest version of Liby which is at time of writing this v2.0
+
+
 ## How to Add Liby to Your Project
 
 **Step 1: Add the CurseMaven Repository**
