@@ -112,3 +112,41 @@ LibyModelRegistry.addBlockState(
     )
 );
 ```
+
+## Recipes
+
+```java
+public class YourFabricMod implements ModInitializer {
+
+    public static final String MOD_ID = "your_fabric_mod";
+
+    @Override
+    public void onInitialize() {
+        LibyRegistryLoader.load("group.your_fabric_mod.registry");
+
+        createRecipes();
+    }
+
+    public void createRecipes() {
+        HashMap<Character, String> keyMap = new HashMap<>();
+        keyMap.put('#', Items.DIAMOND.liby$getId().toString);
+
+       LibyRecipeRegistry.createRecipe(
+           "minecraft:crafting_shaped", // Type
+           new String[] {
+               "###",
+               " # ",
+               "###"
+           }, // Shape
+           keyMap,
+           Blocks.DIRT.liby$getId.toString(), // Result
+           1 // Count
+           );
+       );
+    }
+
+    public static Identifier id(String name) {
+        return Identifier.of(MOD_ID, name);
+    }
+}
+```
