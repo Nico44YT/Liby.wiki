@@ -128,19 +128,18 @@ public class YourFabricMod implements ModInitializer {
     }
 
     public void createRecipes() {
-        HashMap<Character, String> keyMap = new HashMap<>();
-        keyMap.put('#', Items.DIAMOND.liby$getId().toString());
-
-        LibyRecipeRegistry.createRecipe(
-                "minecraft:crafting_shaped", // Type
-                new String[] {
-                        "###",
-                        " # ",
-                        "###"
-                }, // Shape
-                keyMap,
-                Blocks.DIRT.liby$getId().toString(), // Result
-                1 // Count
+        LibyRecipeRegistry.addRecipe(
+                new LibyShapedCraftingRecipe(
+                        Identifier.of(MOD_ID, "dirt_to_diamond"), // Recipe ID
+                        new String[]{"###",
+                                     "# #",
+                                     "###"}, // Pattern
+                        new LibyIngredient[]{
+                                LibyIngredient.createItem(Blocks.DIRT, '#') // Ingredient
+                        },
+                        Items.DIAMOND.liby$getId(), // Result
+                        1 // Count
+                )
         );
     }
 
