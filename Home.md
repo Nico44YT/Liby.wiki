@@ -3,31 +3,36 @@ The wiki is written for the newest version of Liby which is at time of writing t
 
 ## How to Add Liby to Your Project
 
-**Step 1: Add the CurseMaven Repository**
-To download Liby from CurseMaven, you first need to add the repository to your ```build.gradle``` file:
+**Step 1: Add the ModrinthMaven Repository**
+To download Liby from ModrinthMaven, you first need to add the repository to your ```build.gradle``` file:
 ```gradle
 repositories {
     maven {
-        url "https://cursemaven.com"
+        name = "Modrinth Maven"
+        url = "https://api.modrinth.com/maven"
     }
 }
 ```
 **Step 2: Add the Liby Dependency**
-1. Find the Correct Maven Snippet:
-- Go to the [CurseForge project page](https://www.curseforge.com/minecraft/mc-mods/liby) for Liby.
-- Navigate to the Files section and find the version compatible with your Minecraft setup.
-- Expand the Curse Maven Snippet for the version you need.
-- Copy the provided Maven snippet.
+1. Find the Version:
+- Go to the [Modrinth project page](https://modrinth.com/mod/liby) for Liby.
+- Navigate to the Version section and find the version compatible with your Minecraft setup.
+- Copy the version number.
 
 2. Add the Dependency:
-- After copying the snippet, add it to the dependencies block in your build.gradle. Here’s an example:
+
+```gradle
+    modImplementation "maven.modrinth:liby:<version>"
+```
+
+- After this the snippet, add it to the dependencies block in your build.gradle. Here’s an example:
 ```gradle
 dependencies {
     // Add the Liby dependency using the Maven snippet
-    modImplementation "curse.maven:liby-1115157:<file-id>"
+    modImplementation "maven.modrinth:liby:1.21.1-build-2.1.1"
 
     // (I'm gonna be honest, idk if this breaks stuff if you jar-in-jar include Liby but try it out and see if it works)
-    include "curse.maven:liby-1115157:<file-id>"
+    include "maven.modrinth:liby:1.21.1-build-2.1.1"
 
     // Liby dependency
     implementation "org.reflections:reflections:0.10.2"
