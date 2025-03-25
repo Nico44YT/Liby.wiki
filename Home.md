@@ -31,9 +31,6 @@ dependencies {
     // Add the Liby dependency using the Maven snippet
     modImplementation "maven.modrinth:liby:1.21.1-build-2.1.1"
 
-    // (I'm gonna be honest, idk if this breaks stuff if you jar-in-jar include Liby but try it out and see if it works)
-    include "maven.modrinth:liby:1.21.1-build-2.1.1"
-
     // Liby dependency
     implementation "org.reflections:reflections:0.10.2"
 }
