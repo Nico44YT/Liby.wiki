@@ -78,8 +78,8 @@ To ensure the block's item (in inventory or as a drop) has a corresponding model
 
 ```java
 LibyModelRegistry.register(
-    LibyModel.createBlockItem(BlockRegistry.BLOCK_WITH_ITEM),          // Model for BLOCK_WITH_ITEM's item
-    LibyModel.createBlockItem(BlockRegistry.BLOCK_MULTIPLE_TEXTURES)   // Model for BLOCK_MULTIPLE_TEXTURES's item
+    LibyModelHelper.createBlockItem(BlockRegistry.BLOCK_WITH_ITEM),          // Model for BLOCK_WITH_ITEM's item
+    LibyModelHelper.createBlockItem(BlockRegistry.BLOCK_MULTIPLE_TEXTURES)   // Model for BLOCK_MULTIPLE_TEXTURES's item
 );
 ```
 
@@ -90,7 +90,7 @@ Block states define how a block appears under different conditions, such as bein
 For a block with a single appearance:
 ```java
 LibyModelRegistry.addBlockState(
-    new LibyBlockState(BlockRegistry.BLOCK_WITH_ITEM.getDefaultState(), blockModel)
+    new LibyVariantBlockState(BlockRegistry.BLOCK_WITH_ITEM.liby$getId(), "Your Fabric Mod").addState("", Identifier.of("your_fabric_mod", "block/block_with_item"));
 );
 ```
 
@@ -99,16 +99,10 @@ For a block that changes appearance based on its state (e.g., a custom lamp):
 
 ```java
 LibyModelRegistry.addBlockState(
-    new LibyBlockState(
-        BlockRegistry.CUSTOM_LAMP.getDefaultState().with(CustomLampBlock.POWER, false), // Off state
-        customLampModel_off // Model for the "off" state
-    )
-);
-
-LibyModelRegistry.addBlockState(
-    new LibyBlockState(
-        BlockRegistry.CUSTOM_LAMP.getDefaultState().with(CustomLampBlock.POWER, true),  // On state
-        customLampModel_on // Model for the "on" state
+    new LibyVariantBlockState(
+        BlockRegistry.CUSTOM_LAMP.liby$getId(), "Your Fabric Mod")
+                .addState("power=true", Identifier.of("your_fabric_mod", "block/custom_lamp_on"))
+                .addState("power=false", Identifier.of("your_fabric_mod", "block/custom_lamp_off"))
     )
 );
 ```
