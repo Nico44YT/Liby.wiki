@@ -15,11 +15,12 @@ import net.minecraft.util.Identifier;
 
 public class YourFabricMod implements ModInitializer {
 
+    public static final Logger LOGGER = LoggerFactory.get("YourFabricMod");
     public static final String MOD_ID = "your_fabric_mod";
 
     @Override
     public void onInitialize() {
-        LibyRegistryLoader.load("group.your_fabric_mod.registry");
+        LibyRegistryLoader.load("group.your_fabric_mod.registry", LOGGER, LibyEntrypoints.MAIN);
     }
 
     public static Identifier id(String name) {
@@ -54,6 +55,26 @@ public class BlockRegistry {
     }
 }
 ```
+
+Both annotations can have an entrypoint specified
+```java
+package group.your_fabric_mod.registry;
+
+public class BlockRegistry {
+    @LibyAutoRegisterMethod(entrypoint = LibyEntrypoints.MAIN)
+    public static void register() {
+     
+    }
+}
+```
+
+LibyEntrypoints has 6 possible values
+* `MAIN`
+* `CLIENT`
+* `DATAGEN`
+* `ASSET_LOADING`
+* `CUSTOM1`
+* `CUSTOM2`
 
 ## Liby Model Format
 The liby model format allows you to have three axis rotation that is not bound to minecrafts 22.5° turns.
