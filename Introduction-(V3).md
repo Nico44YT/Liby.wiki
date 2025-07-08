@@ -76,12 +76,16 @@ LibyEntrypoints has 6 possible values
 * `CUSTOM1`
 * `CUSTOM2`
 
+Here are both full annotations:
+
 ```java
 @LibyAutoRegister(method = "register", priority = 0, entrypoint = LibyEntrypoints.MAIN)
 ```
 ```java
 @LibyAutoRegisterMethod(priority = 0, entrypoint = LibyEntrypoints.MAIN)
 ```
+
+The lower the priority, the earlier the annotation get's called, an annotation with a priority of 0 will get called before one with a priority of 10.
 
 It is also possible to assign multiple entrypoints to one annotation
 
