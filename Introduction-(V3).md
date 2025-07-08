@@ -68,7 +68,7 @@ public class BlockRegistry {
 }
 ```
 
-LibyEntrypoints has 6 possible values
+LibyEntrypoints has 7 possible values
 * `MAIN`
 * `CLIENT`
 * `DATA_GEN`
