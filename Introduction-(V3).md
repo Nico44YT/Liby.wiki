@@ -2,6 +2,58 @@ Liby version 3 brings many new features, like rendering obj models, a custom mod
 
 **As of now version 3 has not been released**
 
+## Registry Loading
+
+To start we first need to specify which package should be searched for `@LibyAutoRegister` or `@LibyAutoRegisterMethod`
+
+```java
+package group.your_fabric_mod;
+
+import net.fabricmc.api.ModInitializer;
+import nazario.liby.api.registry.auto.LibyRegistryLoader;
+import net.minecraft.util.Identifier;
+
+public class YourFabricMod implements ModInitializer {
+
+    public static final String MOD_ID = "your_fabric_mod";
+
+    @Override
+    public void onInitialize() {
+        LibyRegistryLoader.load("group.your_fabric_mod.registry");
+    }
+
+    public static Identifier id(String name) {
+        return Identifier.of(MOD_ID, name);
+    }
+}
+```
+
+Now in our `ModBlocks.class` we can annotate the entire class with `@LibyAutoRegister`
+
+```java
+package group.your_fabric_mod.registry;
+
+//This tells Liby to register this class, it will always assume the method is named "register" if nothing is specified
+@LibyAutoRegister
+public class BlockRegistry {
+    public static void register() {
+     
+    }
+}
+```
+
+Or we can annotate just the register method with `@LibyAutoRegisterMethod`
+```java
+package group.your_fabric_mod.registry;
+
+public class BlockRegistry {
+    @LibyAutoRegisterMethod
+    public static void register() {
+     
+    }
+}
+```
+
 ## Liby Model Format
 The liby model format allows you to have three axis rotation that is not bound to minecrafts 22.5° turns.
 
