@@ -134,6 +134,8 @@ Another key difference between a normal minecraft model and a liby model is the 
 }
 ```
 
+Along side the model format is also an accompanying block bench plugin forked from MrCrayfishs [Open Model Format plugin](https://github.com/MrCrayfish/OpenModelFormat/tree/main)
+
 ## Liby Blockstate Format
 
 As like the liby model format, the blockstate format also allows free rotation in all three axis.
