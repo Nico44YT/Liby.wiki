@@ -58,7 +58,7 @@ public class BlockRegistry {
 ## Liby Model Format
 The liby model format allows you to have three axis rotation that is not bound to minecrafts 22.5° turns.
 
-For starters we need to define the format, that is as simple as just adding a property "format" with the value "liby"
+For starters we need to define the format, that is as simple as just adding a property `format` with the value `liby`
 ```json
 {
     "format": "liby"
