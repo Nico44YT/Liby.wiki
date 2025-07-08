@@ -85,7 +85,7 @@ Here are both full annotations:
 @LibyAutoRegisterMethod(priority = 0, entrypoint = LibyEntrypoints.MAIN)
 ```
 
-The lower the priority, the earlier the annotation get's called, an annotation with a priority of 0 will get called before one with a priority of 10.
+The lower the priority, the earlier the annotation gets called, an annotation with a priority of 0 will get called before one with a priority of 10.
 
 It is also possible to assign multiple entrypoints to one annotation
 
@@ -94,7 +94,7 @@ It is also possible to assign multiple entrypoints to one annotation
 ```
 
 ## Liby Model Format
-The liby model format allows you to have three axis rotation that is not bound to minecrafts 22.5° turns.
+The liby model format allows you to have three axis rotation that is not bound to Minecraft's 22.5° turns.
 
 For starters we need to define the format, that is as simple as just adding a property `format` with the value `liby`
 ```json
@@ -103,7 +103,7 @@ For starters we need to define the format, that is as simple as just adding a pr
 }
 ```
 
-The second biggest difference between a normal minecraft model and a liby model is the rotation property of an element.
+Another key difference between a normal minecraft model and a liby model is the rotation property of an element.
 ```json
 {
     "format": "liby",
