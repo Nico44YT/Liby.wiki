@@ -1,4 +1,11 @@
-# How to Add Liby to Your Project
+## What is Liby (v3)?
+
+Liby mainly is a asset/data injection library, you can add models, blockstates and tags during startup.
+It also adds a custom model format that allows free rotation on all three axis.
+
+For a full explenation see [Introduction V3](https://github.com/Nico44YT/Liby/wiki/Introduction-%28V3%29)
+
+## How to add Liby to your project
 
 **Step 1: Add the ModrinthMaven Repository**
 To download Liby from ModrinthMaven, you first need to add the repository to your ```build.gradle``` file:
