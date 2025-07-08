@@ -76,8 +76,12 @@ LibyEntrypoints has 6 possible values
 * `CUSTOM1`
 * `CUSTOM2`
 
-`@LibyAutoRegister(method = "register", priority = 0, entrypoint = LibyEntrypoints.MAIN)`
-`@LibyAutoRegisterMethod(priority = 0, entrypoint = LibyEntrypoints.MAIN)`
+```java
+@LibyAutoRegister(method = "register", priority = 0, entrypoint = LibyEntrypoints.MAIN)
+```
+```java
+@LibyAutoRegisterMethod(priority = 0, entrypoint = LibyEntrypoints.MAIN)
+```
 
 It is also possible to assign multiple entrypoints to one annotation
 
