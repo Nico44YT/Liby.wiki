@@ -1,14 +1,8 @@
 Liby version 3 brings many new features, like rendering obj models, a custom model and blockstate format and a revamped registration system.
 
+**As of now version 3 has not been released**
 
-
-
-
-
-
-
-
-### Liby Model Format
+## Liby Model Format
 The liby model format allows you to have three axis rotation that is not bound to minecrafts 22.5° turns.
 
 For starters we need to define the format, that is as simple as just adding a property "format" with the value "liby"
@@ -46,5 +40,22 @@ The second biggest difference between a normal minecraft model and a liby model 
             }
         }
     ]
+}
+```
+
+## Liby Blockstate Format
+
+As like the liby model format, the blockstate format also allows free rotation in all three axis.
+```json
+{
+  "format": "liby",
+  "variants": {
+    "": {
+      "model": "test_mod:block/test_block",
+      "x": 35,
+      "y": 45,
+      "z": 0
+    }
+  }
 }
 ```
