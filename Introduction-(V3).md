@@ -1,0 +1,1 @@
+Liby version 3 brings many new features, like rendering obj models, a custom model and blockstate format and a revamped registration system.
