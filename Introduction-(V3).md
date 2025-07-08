@@ -37,7 +37,7 @@ package group.your_fabric_mod.registry;
 //This tells Liby to register this class, 
 //it will always assume the method is named "register" if nothing is specified
 @LibyAutoRegister
-public class BlockRegistry {
+public class ModBlocks {
     public static void register() {
      
     }
@@ -48,7 +48,7 @@ Or we can annotate just the register method with `@LibyAutoRegisterMethod`
 ```java
 package group.your_fabric_mod.registry;
 
-public class BlockRegistry {
+public class ModBlocks {
     @LibyAutoRegisterMethod
     public static void register() {
      
