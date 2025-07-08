@@ -76,6 +76,13 @@ LibyEntrypoints has 6 possible values
 * `CUSTOM1`
 * `CUSTOM2`
 
+`@LibyAutoRegister(method = "register", priority = 0, entrypoint = LibyEntrypoints.MAIN)`
+`@LibyAutoRegisterMethod(priority = 0, entrypoint = LibyEntrypoints.MAIN)`
+
+It is also possible to assign multiple entrypoints to one annotation
+
+`@LibyAutoRegister(method = "register", priority = 0, entrypoint = {LibyEntrypoints.MAIN, LibyEntrypoints.CLIENT})`
+
 ## Liby Model Format
 The liby model format allows you to have three axis rotation that is not bound to minecrafts 22.5° turns.
 
