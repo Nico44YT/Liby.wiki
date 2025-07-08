@@ -71,8 +71,9 @@ public class BlockRegistry {
 LibyEntrypoints has 6 possible values
 * `MAIN`
 * `CLIENT`
-* `DATAGEN`
-* `ASSET_LOADING`
+* `DATA_GEN`
+* `SERVER`
+* `ASSET_LOADER`
 * `CUSTOM1`
 * `CUSTOM2`
 
