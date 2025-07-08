@@ -1,7 +1,4 @@
-The wiki is written for the newest version of Liby which is at time of writing this v2.0
-
-
-## How to Add Liby to Your Project
+# How to Add Liby to Your Project
 
 **Step 1: Add the ModrinthMaven Repository**
 To download Liby from ModrinthMaven, you first need to add the repository to your ```build.gradle``` file:
