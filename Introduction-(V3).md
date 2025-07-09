@@ -219,6 +219,15 @@ An example of a multipart blockstate would be a fence.
 
 ### Adding a multipart blockstate
 ```java
+.addState(
+    "north=true", // The state when the model should be applied
+    Identifier.of("your_fabric_mod" "block/fence_post"), // The model that gets applied
+    new Vector3f(0, 0, 0), // The rotation of the model
+    false // If the texture of the model should be uv locked
+)
+```
+
+```java
     @Override
     public void onLibyAssetLoading(LibyAssetRegistryAccess registryAccess) {
         final Identifier fenceSideModel = Identifier.of("your_fabric_mod", "block/fence_side");
