@@ -218,3 +218,16 @@ An example of a multipart blockstate would be a fence.
 ```
 
 ### Adding a multipart blockstate
+```java
+    @Override
+    public void onLibyAssetLoading(LibyAssetRegistryAccess registryAccess) {
+        registryAccess.addBlockState(
+                new LibyMultipartBlockState(ModBlocks.FENCE_BLOCK)
+                        .addState(null, Identifier.of("your_fabric_mod", "block/fence_post"))
+                        .addState("north=true", Identifier.of("your_fabric_mod", "block/fence_side"), null, false)
+                        .addState("east=true", Identifier.of("your_fabric_mod", "block/fence_side"), new Vector3f(0, 90, 0), false)
+                        .addState("south=true", Identifier.of("your_fabric_mod", "block/fence_side"), new Vector3f(0, 180, 0), false)
+                        .addState("when=true", Identifier.of("your_fabric_mod", "block/fence_side"), new Vector3f(0, 0, 0), false)
+        );
+    }
+```
