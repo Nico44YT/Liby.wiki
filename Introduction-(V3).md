@@ -156,7 +156,7 @@ As like the liby model format, the blockstate format also allows free rotation i
 }
 ```
 
-## Injection of Models and Blockstates
+## Liby Asset Loading Entrypoint (Injecting Blockstates and Models)
 
 To start you need to implement the interface `LibyAssetLoadingEntrypoint` in your client class for example. (Note that asset loading is client side only)
 ```java
