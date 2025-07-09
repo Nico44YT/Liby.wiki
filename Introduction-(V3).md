@@ -147,7 +147,7 @@ As like the liby model format, the blockstate format also allows free rotation i
   "format": "liby",
   "variants": {
     "": {
-      "model": "test_mod:block/test_block",
+      "model": "your_fabric_mod:block/test_block",
       "x": 35,
       "y": 45,
       "z": 0
@@ -194,4 +194,25 @@ Now you need to add the entrypoint to your `fabric.mod.json`
       "group.your_fabric_mod.client.YourFabricModClient"
     ]
   },
+```
+
+### Injecting Blockstates
+To inject blocksates we will need the `onLibyAssetLoading` method along with the `registryAccess`
+
+There are two possible ways to have them 1. variant blockstate, that has a model for every possible variant of a block or 2. a multipart blockstate.
+
+An example of a variant blockstate would be the redstone lamp.
+An example of a multipart blockstate would be a fence.
+
+### Adding a variant blockstate
+
+```java
+    @Override
+    public void onLibyAssetLoading(LibyAssetRegistryAccess registryAccess) {
+        registryAccess.addBlockState(
+                new LibyVariantBlockState(ModBlocks.LAMP_BLOCK)
+                        .addState("power=on", Identifier.of("your_fabric_mod", "block/lamp_on"))
+                        .addState("power=off", Identifier.of("your_fabric_mod", "block/lamp_off"))
+        );
+    }
 ```
