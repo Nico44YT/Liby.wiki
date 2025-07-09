@@ -155,3 +155,43 @@ As like the liby model format, the blockstate format also allows free rotation i
   }
 }
 ```
+
+## Injection of Models and Blockstates
+
+To start you need to implement the interface `LibyAssetLoadingEntrypoint` in your client class for example. (Note that asset loading is client side only)
+```java
+package group.your_fabric_mod.client;
+
+import nazario.liby.api.client.entrypoint.LibyAssetLoadingEntrypoint;
+import nazario.liby.api.client.entrypoint.LibyAssetRegistryAccess;
+import net.fabricmc.api.ClientModInitializer;
+
+public class YourFabricModClient implements ClientModInitializer, LibyAssetLoadingEntrypoint {
+
+    @Override
+    public void onInitializeClient() {
+
+    }
+
+    @Override
+    public void onLibyAssetLoading(LibyAssetRegistryAccess registryAccess) {
+        
+    }
+}
+```
+
+Now you need to add the entrypoint to your `fabric.mod.json`
+
+```json
+"entrypoints": {
+    "client": [
+      "group.your_fabric_mod.client.YourFabricModClient"
+    ],
+    "main": [
+      "group.your_fabric_mod.YourFabricMod"
+    ],
+    "liby_asset_loader": [
+      "group.your_fabric_mod.client.YourFabricModClient"
+    ]
+  },
+```
