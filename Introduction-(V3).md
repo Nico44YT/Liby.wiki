@@ -11,7 +11,6 @@ package group.your_fabric_mod;
 
 import net.fabricmc.api.ModInitializer;
 import nazario.liby.api.registry.auto.LibyRegistryLoader;
-import net.minecraft.util.Identifier;
 
 public class YourFabricMod implements ModInitializer {
 
@@ -21,10 +20,6 @@ public class YourFabricMod implements ModInitializer {
     @Override
     public void onInitialize() {
         LibyRegistryLoader.load("group.your_fabric_mod.registry", LOGGER, LibyEntrypoints.MAIN);
-    }
-
-    public static Identifier id(String name) {
-        return Identifier.of(MOD_ID, name);
     }
 }
 ```
