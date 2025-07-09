@@ -197,9 +197,9 @@ Now you need to add the entrypoint to your `fabric.mod.json`
 ```
 
 ### Injecting Blockstates
-To inject blocksates we will need the `onLibyAssetLoading` method along with the `registryAccess`
+To inject blockstates we will need the `onLibyAssetLoading` method along with the `registryAccess`
 
-There are two possible ways to have them 1. variant blockstate, that has a model for every possible variant of a block or 2. a multipart blockstate.
+There are two possible ways to have them 1. variant blockstate, which has a model for every possible variant of a block or 2. a multipart blockstate.
 
 An example of a variant blockstate would be the redstone lamp.
 An example of a multipart blockstate would be a fence.
