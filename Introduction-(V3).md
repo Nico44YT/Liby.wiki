@@ -216,3 +216,5 @@ An example of a multipart blockstate would be a fence.
         );
     }
 ```
+
+### Adding a multipart blockstate
