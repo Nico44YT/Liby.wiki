@@ -237,3 +237,5 @@ An example of a multipart blockstate would be a fence.
         );
     }
 ```
+
+### Injecting Models
