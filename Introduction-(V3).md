@@ -271,3 +271,9 @@ An example of a multipart blockstate would be a fence.
 ```
 
 ### Injecting Models
+
+## Utilites
+Liby also offers a lot of util methods and classes.
+
+### Nbt Utils
+
