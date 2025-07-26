@@ -89,6 +89,38 @@ It is also possible to assign multiple entrypoints to one annotation
 @LibyAutoRegister(method = "register", priority = 0, entrypoint = {LibyEntrypoints.MAIN, LibyEntrypoints.CLIENT})
 ```
 
+## Registry Helpers
+
+Liby provides easy-to-use registry helpers for common types (like items, blocks...), located in the `nazario.liby.api.registry.helper` package.
+
+These registry helpers simplify registering content like items, blocks, sounds, and more under your mod’s namespace.
+
+Supported Types
+* `Item`
+* `Block`
+* `BlockEntity`
+* `EntityType`
+* `Sound`
+* `Recipe`
+* `Tag`
+
+```java
+package group.your_fabric_mod.registry;
+
+public class BlockRegistry {
+    private static final LibyBlockRegistry REGISTRY = LibyBlockRegistry.of(YourFabricMod.MOD_ID);
+
+    public static final Block TEST_BLOCK = REGISTRY.registerBlock("test_block", new Block(AbstractBlock.Settings.copy(Blocks.DIRT)));
+
+    @LibyAutoRegisterMethod(entrypoint = LibyEntrypoints.MAIN)
+    public static void register() {
+     
+    }
+}
+```
+
+Each type has its own interface (e.g., `LibyItemRegistry`, `LibyBlockRegistry`) with factory accessors like `LibyBlockRegistry.of(namespace)`.
+
 ## Liby Model Format
 The liby model format allows you to have three axis rotation that is not bound to Minecraft's 22.5° turns.
 
